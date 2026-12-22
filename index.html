@@ -1,39 +1,149 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MultiPlay: play two or more accounts on one PC</title>
+<title>MultiPlay: your Roblox accounts, side by side</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%232f4bd8'/%3E%3Crect x='38' y='46' width='130' height='110' rx='18' fill='%23edf0ff'/%3E%3Crect x='88' y='100' width='130' height='110' rx='18' fill='%23ffc83d' stroke='%232f4bd8' stroke-width='10'/%3E%3Cpath d='M136 130v52l44-26z' fill='%2310142a'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1f8;--ink:#151a33;--card:#fff;--blue:#2f4bd8;--sun:#ffc83d;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#10142a;--ink:#edf0ff;--card:#1c2244;color-scheme:dark}}
+:root{--bg:#eef1f8;--ink:#151a33;--line:#c9d0e8;--blue:#2f4bd8;--sun:#ffc83d;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#10142a;--ink:#edf0ff;--line:#303963;color-scheme:dark}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
-main{max-width:760px;margin:auto;padding:48px 20px}
-h1,h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05}
-h1{font-size:clamp(2.4rem,8vw,4.5rem);margin:0 0 16px}
-.btn{display:inline-block;background:var(--sun);color:#151a33;font-weight:700;padding:14px 26px;border:2px solid #151a33;border-radius:8px;box-shadow:5px 5px 0 var(--blue);text-decoration:none}
-.stack{position:relative;height:230px;margin:48px 0}
-.win{position:absolute;width:62%;height:160px;background:var(--card);border:2px solid var(--blue);border-radius:10px}
-.win b{display:block;background:var(--blue);color:#fff;padding:4px 12px}
-.win:nth-child(2){left:19%;top:35px}.win:nth-child(3){left:38%;top:70px}
-li{margin-bottom:10px}
-</style></head><body><main>
-<h1>Two accounts. One PC.</h1>
-<p>MultiPlay is a free Windows tool that opens a separate sign-in window for each of your accounts and lets their game clients run side by side.</p>
-<a class="btn" href="MultiPlay.zip" download>Download for Windows</a>
-<div class="stack" aria-hidden="true"><div class="win"><b>Main</b></div><div class="win"><b>Alt1</b></div><div class="win"><b>Alt2</b></div></div>
-<h2>Set it up</h2>
+.w{min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+.page{display:grid;grid-template-columns:170px minmax(0,1fr) 220px;gap:36px;max-width:1380px;margin:auto;padding:0 20px}
+.side{position:sticky;top:0;align-self:start;padding-top:24px}
+nav.side a{display:block;padding:8px 12px;border-left:3px solid var(--line);text-decoration:none;font-weight:600}
+nav.side a:hover,nav.side a.on{border-color:var(--sun)}
+aside h3{margin:24px 0 6px;font-size:1rem}aside p{margin:0 0 12px;font-size:14px}
+.social{display:block;margin-top:8px;padding:8px;border:2px solid var(--blue);border-radius:8px;text-align:center;font-weight:700;text-decoration:none}
+.social:not([href]){opacity:.55}
+@media(max-width:1100px){.page{display:block}nav.side{display:flex;overflow-x:auto;white-space:nowrap;z-index:2;background:var(--bg);padding:8px 0}nav.side a{border-left:0;border-bottom:3px solid var(--line)}aside.side{position:static}}
+h1,h2,.brand{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.08}
+h1{font-size:clamp(2.4rem,6vw,4rem);margin:0 0 16px}h2{margin:64px 0 16px}
+a{color:inherit}
+.brand{display:flex;gap:10px;align-items:center;font-size:1.4rem;font-weight:800;padding-top:20px}
+.hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding-top:48px}.hero>div{flex:1 1 320px}
+.btn{display:inline-block;background:var(--sun);color:#151a33;font-weight:700;padding:14px 26px;border-radius:8px;border:2px solid #151a33;box-shadow:5px 5px 0 var(--blue);text-decoration:none}
+.app{background:#10142a;color:#edf0ff;border-radius:14px;padding:18px;border:2px solid var(--blue);font-size:14px}
+.box{background:#20274c;border-radius:6px;padding:8px 12px;margin:10px 0}
+.row{display:flex;gap:10px}.row>*{flex:1}.pv{height:80px;border-radius:6px;background:linear-gradient(#5aa7ff 60%,#4caf50 60%)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 32px}
+dl div{border-top:2px solid var(--line);padding:12px 0}dt{font-weight:700}dd{margin:0}
+details{border-top:2px solid var(--line);padding:12px 0}summary{font-weight:700;cursor:pointer}
+footer{padding:48px 0;font-size:14px}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sky i{position:absolute;bottom:-130px;left:4%;width:150px;height:90px;border:2px solid var(--blue);border-top-width:18px;border-radius:10px;opacity:.2;animation:up 28s linear infinite}
+.sky i:nth-child(2){left:26%;width:90px;height:56px;animation-delay:-8s}
+.sky i:nth-child(3){left:52%;animation-duration:36s;animation-delay:-22s}
+.sky i:nth-child(4){left:71%;width:100px;height:62px;animation-delay:-15s}
+.sky i:nth-child(5){left:88%;animation-duration:32s;animation-delay:-3s}
+@keyframes up{to{transform:translateY(-130vh) rotate(14deg)}}
+@media(prefers-reduced-motion:reduce){.sky{display:none}}
+.shot{max-width:100%;border-radius:12px;border:2px solid var(--blue)}
+code{word-break:break-all}
+nav .brand{padding:0 12px 0 0}
+.sky i{opacity:.12}
+:root{--panel:rgba(255,255,255,.7)}
+@media(prefers-color-scheme:dark){:root{--panel:rgba(47,74,216,.1)}}
+#features+dl,#updates+dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){#features+dl,#updates+dl{grid-template-columns:1fr}}
+@media(min-width:1101px){
+.page{grid-template-columns:240px minmax(0,1fr) 280px;gap:0;max-width:none;padding:0}
+.side{height:100vh;box-sizing:border-box;padding:24px 20px;overflow-y:auto;background:var(--panel)}
+nav.side{border-right:2px solid var(--line)}aside.side{border-left:2px solid var(--line)}
+nav .brand{margin-bottom:28px}
+.w{width:100%;max-width:1160px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+}
+</style></head><body><div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="page"><nav class="side" aria-label="Sections"><div class="brand"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%232f4bd8'/%3E%3Crect x='38' y='46' width='130' height='110' rx='18' fill='%23edf0ff'/%3E%3Crect x='88' y='100' width='130' height='110' rx='18' fill='%23ffc83d' stroke='%232f4bd8' stroke-width='10'/%3E%3Cpath d='M136 130v52l44-26z' fill='%2310142a'/%3E%3C/svg%3E" width="36" height="36" alt="">MultiPlay</div>
+<a href="#download">Download</a><a href="#features">Features</a><a href="#tutorial">Tutorial</a><a href="#account">Account safety</a><a href="#updates">Patch notes</a><a href="#help">Fix problems</a><a href="#safety">Verify</a><a href="#faq">Questions</a>
+</nav><main class="w"><p id="notice" class="box" style="color:#edf0ff" hidden></p>
+
+<section class="hero" id="download"><div>
+<h1>All your accounts, one PC</h1>
+<p>Open your Roblox accounts side by side, see who’s playing and close them when you’re done. Free for Windows 10 and 11.</p>
+<a class="btn" href="MultiPlay.zip" download>Download MultiPlay</a>
+</div><div class="app" aria-label="Illustration of the MultiPlay app">
+<b>2 windows open</b>
+<div class="box">☑ Alt1 (YourUsername) ● playing<br>☑ Alt2 ● playing<br>☐ Alt3</div>
+<div class="row"><div class="pv"></div><div class="pv"></div></div>
+<div class="row"><div class="box">Open selected</div><div class="box">Close selected</div></div>
+</div></section>
+<h2 id="features">What it does</h2>
+<dl>
+<div><dt>Nicknames</dt><dd>Label each account so you know which is which.</dd></div>
+<div><dt>Who’s playing</dt><dd>See active accounts, with a small live preview of each window.</dd></div>
+<div><dt>Open and close together</dt><dd>Select all, open them, and close them in one go.</dd></div>
+<div><dt>Safe mode</dt><dd>Asks before going past two windows. It can’t prevent a ban.</dd></div>
+</dl>
+<section><h2>The real app</h2><img class="shot" src="screenshot.png" alt="MultiPlay running on Windows" onerror="this.parentNode.remove()"></section>
+<h2 id="tutorial">Tutorial</h2>
 <ol>
-<li>Close Roblox completely, then unzip the download.</li>
-<li>Double-click <strong>MultiPlay.exe</strong>. Windows may warn you because the app is not code-signed.</li>
-<li>Add a nickname for each account, tick the ones to open, and paste a game link if you like.</li>
-<li>Press <strong>Open selected accounts</strong>. Sign in on roblox.com in each window (only needed once).</li>
-<li>Press Play in each window. Keep MultiPlay open while you play.</li>
+<li>Close Roblox, then extract the downloaded zip.</li>
+<li>Open <b>MultiPlay.exe</b>.</li>
+<li>Add your accounts. To nickname one, click it, type the name in the box and press <b>Nickname</b>.</li>
+<li>Tick accounts (or press <b>Select all</b>), then <b>Open selected</b>.</li>
+<li>Sign in once in each browser window, then press Play. Keep MultiPlay open.</li>
+<li>Finished? Tick the accounts and press <b>Close selected</b>.</li>
 </ol>
-<h2>Before you use it</h2>
+<h2 id="account">Keep your account safe</h2>
 <ul>
-<li>Roblox does not officially support running several clients and may block this at any time. Use it at your own risk.</li>
-<li>MultiPlay never asks for your password or cookie. Only sign in on roblox.com, and check the address bar.</li>
-<li>Saved sign-ins stay on your PC, so don't use this on a shared computer.</li>
-<li>More accounts need more memory.</li>
+<li>MultiPlay never needs your password or cookie. If anything asks for them, don’t give them.</li>
+<li>Sign in only on roblox.com, and check the address bar first.</li>
+<li>Turn on 2-Step Verification in your Roblox settings.</li>
+<li>Never send anyone your .ROBLOSECURITY cookie or a sign-in code.</li>
+<li>Download MultiPlay only from this site, and don’t use it on a shared PC.</li>
+<li>Roblox can still ban for running several clients, so use alts, not your main.</li>
 </ul>
-<p><a href="MultiPlay.cs">Read the source code</a></p>
-<p><small>Not affiliated with or endorsed by Roblox Corporation.</small></p>
-</main></body></html>
+<h2 id="updates">Patch notes</h2>
+<dl>
+<div><dt>1.3, 22 Dec 2026</dt><dd>Select all and Close selected.</dd></div>
+<div><dt>1.2, 22 Dec 2026</dt><dd>Nicknames, playing status and a new logo.</dd></div>
+<div><dt>1.1, 22 Dec 2026</dt><dd>Live previews and Safe mode.</dd></div>
+<div><dt>1.0, 22 Dec 2026</dt><dd>First app release, with window arranging.</dd></div>
+</dl>
+<h2 id="help">Fix problems</h2>
+<details><summary>It says Roblox is still running</summary><p>Choose Yes to close it. If that fails, press Ctrl+Shift+Esc and end every Roblox task.</p></details>
+<details><summary>The second account closes the first</summary><p>Close all Roblox windows, open MultiPlay first, then press Play in each browser window.</p></details>
+<details><summary>A preview only says “Window 1”</summary><p>Right-click the preview and pick the account.</p></details>
+<h2 id="faq">Questions</h2>
+<details><summary>Can I get banned?</summary><p>Yes, it’s possible. Roblox doesn’t support running several clients. Use alt accounts, not your main.</p></details>
+<details><summary>Does it need my password?</summary><p>No. You sign in on roblox.com in Edge or Chrome, and the sign-in stays on your PC.</p></details>
+<details><summary>Why does Windows warn me?</summary><p>The app isn’t code-signed. Read the <a href="MultiPlay.cs">source code</a> or scan the file on virustotal.com first. If you trust it, choose More info, then Run anyway.</p></details>
+<details><summary>Does it work on Mac or phones?</summary><p>No, Windows only.</p></details>
+<h2 id="safety">Check it yourself</h2>
+<ul>
+<li><a href="MultiPlay.cs">Read the source code</a> to see what the app does.</li>
+<li>Scan the download on <a href="https://www.virustotal.com">VirusTotal</a>.</li>
+<li>Confirm your copy is unchanged: run <code>Get-FileHash MultiPlay.zip</code> in PowerShell. It should show <code>611FAB583EBA7B8C2C2B1433F76DA2439C304E6CA46D2881D4D2B3CD795376BC</code></li>
+</ul>
+<details><summary>Was this made with AI?</summary><p>Yes, it was built with AI help. That’s why the source code is public: you don’t have to take anyone’s word for what it does.</p></details>
+<section id="support" hidden><h2>Support MultiPlay</h2><p>MultiPlay is free. If it helps you, you can leave a tip.</p><a class="btn" id="tip" target="_blank" rel="noopener">Leave a tip</a></section>
+<footer>Not affiliated with or endorsed by Roblox Corporation.</footer>
+</main><aside class="side">
+<h3>Latest version: <span id="ver">1.3</span></h3><a class="btn" href="MultiPlay.zip" download>Download</a>
+<h3>What’s new</h3><p id="new">Select all and Close selected.</p>
+<h3>You need</h3><p>Windows 10 or 11, Edge or Chrome, and Roblox. More accounts need more memory.</p>
+<h3>Community</h3><a class="social" id="dc" target="_blank" rel="noopener">Discord</a><a class="social" id="ig" target="_blank" rel="noopener">Instagram</a><a class="social" id="yt" target="_blank" rel="noopener">YouTube</a>
+</aside></div><script>
+const $ = id => document.getElementById(id);
+const links = document.querySelectorAll("nav.side a");
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
+}), { rootMargin: "0px 0px -70% 0px" });
+links.forEach(a => spy.observe(document.querySelector(a.hash)));
+// settings come from config.json, which you edit in admin.html
+fetch("config.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(c => {
+  for (const [id, key] of [["dc", "discord"], ["ig", "instagram"], ["yt", "youtube"], ["tip", "kofi"]]) {
+    const url = c[key] || "";
+    if (url.startsWith("https://")) { $(id).href = url; if (id === "tip") $("support").hidden = false; }
+    else if (id !== "tip") $(id).textContent += " (soon)";
+  }
+  if (c.headline) document.querySelector("h1").textContent = c.headline;
+  if (c.intro) document.querySelector(".hero p").textContent = c.intro;
+  if (c.notice) { $("notice").textContent = c.notice; $("notice").hidden = false; }
+  const notes = (c.notes || "").split("\n").map(x => x.split("|").map(y => y.trim())).filter(x => x.length > 1);
+  if (!notes.length) return;
+  $("ver").textContent = notes[0][0]; $("new").textContent = notes[0][1];
+  document.querySelector("#updates+dl").replaceChildren(...notes.map(([v, t]) => {
+    const d = document.createElement("div"), a = document.createElement("dt"), b = document.createElement("dd");
+    a.textContent = v; b.textContent = t; d.append(a, b); return d;
+  }));
+});
+</script></body></html>
